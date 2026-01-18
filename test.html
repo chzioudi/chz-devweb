@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Language Switcher</title>
+  <style>
+    /* Semplice stile per vedere i contenuti cambiare */
+    #eng, #it, #fr {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href=""><img src="img/SVG/log.svg" alt="" class="logo"></a>
+
+  <ul class="navLinks" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="#content">Web</a></li>
+    <li><a href="#form">Contact</a></li>
+    <li><a href="#faq-item">FAQ</a></li>
+    <li><button id="btn-it">IT</button></li>
+    <li><button id="btn-en">EN</button></li>
+    <li><button id="btn-fr">FR</button></li> 
+  </ul>
+
+  <div id="menuToggle">
+    <input type="checkbox" />
+    <span></span>
+    <span></span>
+    <span></span>
+
+    <!-- Mobile menu -->
+    <nav class="mobile-menu">
+      <a href="index.html">Home</a>
+      <a href="#content">Web</a>
+      <a href="#form">Contact</a>
+      <a href="#faq-item">FAQ</a>
+
+      <hr>
+      <p>Chz-WebDev</p>
+      <button class="btn-it">IT</button>
+      <button class="btn-en">EN</button>
+      <button class="btn-fr">FR</button>
+    </nav>
+  </div>
+</header>
+
+<!-- Sezioni contenuto -->
+<div id="eng">This is the English content</div>
+<div id="it">Questo è il contenuto in Italiano</div>
+<div id="fr">Ceci est le contenu en Français</div>
+
+<!-- JavaScript alla fine del body -->
+<script>
+  // Funzione per cambiare lingua
+  function showLang(lang) {
+    document.getElementById('eng').style.display = (lang === 'en') ? 'block' : 'none';
+    document.getElementById('it').style.display = (lang === 'it') ? 'block' : 'none';
+    document.getElementById('fr').style.display = (lang === 'fr') ? 'block' : 'none';
+  }
+
+  // Aspetta che il DOM sia pronto
+  document.addEventListener('DOMContentLoaded', function () {
+    // Bottoni desktop
+    document.getElementById('btn-it').addEventListener('click', () => showLang('it'));
+    document.getElementById('btn-en').addEventListener('click', () => showLang('en'));
+    document.getElementById('btn-fr').addEventListener('click', () => showLang('fr'));
+
+    // Bottoni mobile (usano classi, seleziona tutti)
+    document.querySelector('.btn-it').addEventListener('click', () => showLang('it'));
+    document.querySelector('.btn-en').addEventListener('click', () => showLang('en'));
+    document.querySelector('.btn-fr').addEventListener('click', () => showLang('fr'));
+
+    // Mostra contenuto inglese di default
+    showLang('en');
+  });
+</script>
+
+</body>
+</html>

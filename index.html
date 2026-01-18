@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="img/favicon/favicon.png" type="image/png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sito professionale con video background, form e sezioni responsive.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Chafik Zioudi">
+  <meta name="keywords" content="web design, sviluppo web, front-end, back-end, chafik, developer">
+  <title>Welcome chz-devweb</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body, html { height: 100%; font-family: 'Segoe UI', sans-serif; overflow-x: hidden; }
+
+    .sfondo {
+      position: fixed;
+      width: 100%;
+      height: 110%;
+      overflow: hidden;
+      top: 0;
+      left: 0;
+      z-index: -2;
+    }
+    .sfondo > img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform: translateZ(0);
+      will-change: transform;
+    }
+
+    .sfondo-text {
+      position: relative;
+      top: 50vh;
+      transform: translateY(-50%);
+      text-align: center;
+      color: white;
+      padding: 2rem;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      background-color: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.9);
+      animation: fadeIn 1.5s ease-in-out;
+      z-index: 2;
+      margin: auto;
+      max-width: 90%;
+    }
+
+    .sfondo-text img { width: 200px; margin-bottom: 1rem; }
+
+    .sfondo-text h1 {
+      color: #45a049;
+      font-weight: 800;
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      white-space: nowrap;
+      overflow: hidden;
+      width: 0;
+      animation: typing 3s steps(30, end) forwards, blink 0.7s infinite step-end alternate;
+    }
+
+    .sfondo-text p {
+      font-size: 1.1rem;
+      margin-top: 1rem;
+      line-height: 1.5;
+      opacity: 0;
+      animation: fadeText 1.5s ease-in-out 3.2s forwards;
+    }
+
+    .sfondo-text a {
+      display: block;
+      width: 150px;
+      margin: 20px auto;
+      padding: 10px 25px;
+      background-color: #45a049;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: background 0.3s ease, transform 0.2s ease;
+      opacity: 0;
+      animation: fadeText 1.5s ease-in-out 3.4s forwards;
+      cursor: pointer;
+    }
+
+    .sfondo-text a:hover {
+      background-color: #19511c;
+      transform: scale(1.03);
+    }
+
+    @keyframes typing { from { width: 0; } to { width: 100%; } }
+    @keyframes blink { 50% { border-color: transparent; } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-60%); } to { opacity: 1; transform: translateY(-50%); } }
+    @keyframes fadeText { to { opacity: 1; } }
+
+    /* COOKIE MODAL */
+    #cookie-overlay {
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(244, 241, 241, 0); backdrop-filter: blur(4px); z-index: 10000;
+    }
+
+    #cookie-modal {
+      display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      background:rgba(0,0,0,0.3); color: #ffffff; padding: 30px; border-radius: 15px;
+      max-width: 500px; width: 90%; z-index: 10001;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3); text-align: center;
+    }
+
+    #cookie-settings-link {
+      position: fixed; bottom: 10px; right: 15px; z-index: 1000;
+    }
+
+    #cookie-settings-link a {
+      color: #aaa; font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sfondo">
+    <img src="img/sfondo.webp" alt="sfondo-webdev" id="parallax-bg">
+  </div>
+
+  <div class="sfondo-text">
+    <img src="img/logo-chzdevweb3.svg" alt="Logo">
+    <h1 id="title">Welcome to chz-webdev </h1>
+    <p>Sono un web developer appassionato di design, animazioni ed esperienze digitali moderne. Creo siti belli, funzionali e veloci.</p>
+    Web developer freelance specializzato in design moderno, animazioni CSS e performance web. Sviluppo siti veloci, responsive e ottimizzati SEO, offrendo esperienze digitali uniche e coinvolgenti.
+    <a href="index.php">Read more</a>
+  </div>
+
+  <!-- COOKIE CONSENT -->
+  <div id="cookie-overlay"></div>
+  <div id="cookie-modal">
+    <h2>Gestione Cookie</h2>
+    <p>Questo sito utilizza cookie per migliorare l’esperienza utente. Puoi scegliere quali tipi accettare.</p>
+    <form id="cookie-form" style="text-align:left;">
+      <label><input type="checkbox" disabled checked> Necessari (sempre attivi)</label><br>
+      <label><input type="checkbox" name="statistici"> Statistici</label><br>
+      <label><input type="checkbox" name="marketing"> Marketing</label><br><br>
+      <div style="text-align:center;">
+        <button type="submit" style="background:#45a049; color:white; border:none; border-radius:5px; padding:10px 20px; margin-right:10px; cursor:pointer;">Salva preferenze</button>
+        <button type="button" id="accept-all" style="background:#007bff; color:white; border:none; border-radius:5px; padding:10px 20px; cursor:pointer;">Accetta tutti</button>
+      </div>
+    </form>
+  </div>
+  <div id="cookie-settings-link">
+    <a href="#" onclick="openCookieModal()">Gestisci preferenze cookie</a>
+  </div>
+
+  <script>
+    // Parallax sfondo
+    const bg = document.getElementById('parallax-bg');
+    window.addEventListener('scroll', () => {
+      let offset = window.scrollY;
+      bg.style.transform = `translateY(${offset * 0.3}px)`;
+    });
+
+    // Cookie logic
+    function setCookie(name, value, days = 365) {
+      const expires = new Date(Date.now() + days * 864e5).toUTCString();
+      document.cookie = name + '=' + encodeURIComponent(value) + '; expires=' + expires + '; path=/';
+    }
+
+    function getCookie(name) {
+      return document.cookie.split('; ').find(row => row.startsWith(name + '='))?.split('=')[1];
+    }
+
+    function showModal() {
+      document.getElementById('cookie-modal').style.display = 'block';
+      document.getElementById('cookie-overlay').style.display = 'block';
+    }
+
+    function hideModal() {
+      document.getElementById('cookie-modal').style.display = 'none';
+      document.getElementById('cookie-overlay').style.display = 'none';
+    }
+
+    function openCookieModal() {
+      showModal();
+    }
+
+    function applyCookiePreferences() {
+      const statistici = getCookie('cookie_statistici') === 'true';
+      const marketing = getCookie('cookie_marketing') === 'true';
+
+      if (statistici) {
+        console.log("✅ Cookie statistici attivati");
+        // initGoogleAnalytics();
+      }
+
+      if (marketing) {
+        console.log("✅ Cookie marketing attivati");
+        // initFacebookPixel();
+      }
+    }
+
+    document.getElementById('accept-all').addEventListener('click', () => {
+      setCookie('cookieConsent', 'true');
+      setCookie('cookie_statistici', 'true');
+      setCookie('cookie_marketing', 'true');
+      hideModal();
+      applyCookiePreferences();
+    });
+
+    document.getElementById('cookie-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const statistici = document.querySelector('input[name="statistici"]').checked;
+      const marketing = document.querySelector('input[name="marketing"]').checked;
+      setCookie('cookieConsent', 'true');
+      setCookie('cookie_statistici', statistici);
+      setCookie('cookie_marketing', marketing);
+      hideModal();
+      applyCookiePreferences();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!getCookie('cookieConsent')) {
+        showModal();
+      } else {
+        applyCookiePreferences();
+      }
+    });
+  </script>
+</body>
+</html>

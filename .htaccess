@@ -1,0 +1,15 @@
+RewriteEngine On
+
+# Redirect index.php → /home
+RewriteCond %{THE_REQUEST} \s/index\.php[\s?] [NC]
+RewriteRule ^index\.php$ /home [R=301,L]
+
+# /home → index.php
+RewriteRule ^home/?$ index.php [L]
+
+# Redirect vedi_contact.php → /contatti
+RewriteCond %{THE_REQUEST} \s/oui\.php[\s?] [NC]
+RewriteRule ^vedi_contact\.php$ /contatti [R=301,L]
+
+# /contatti → oui.php
+RewriteRule ^contatti/?$ vedi_contact.php [L]
